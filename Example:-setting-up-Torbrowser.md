@@ -33,15 +33,22 @@ By default the Tor browser archive contains a `tor-browser` folder. Test that To
 
 ```shell
 [sandbox ~] cd tor-browser
-[sandbox ~] ./start-tor-browser.desktop --register-app
+[sandbox ~] ./start-tor-browser.desktop
 ```
 
 Tor browser should launch.
 
 ## Integrating desktop entry
 
-When Tor browser is launched with `--register-app` option it will create a desktop entry at `~/.local/share/applications/`. However, this folder is from the perspective of sandbox so it won't run from the desktop environment. 
+When Tor browser is launched with `./start-tor-browser.desktop --register-app` option it will create a desktop entry at `~/.local/share/applications/`.
 
+```
+[sandbox ~] ./start-tor-browser.desktop --register-app
+Launching './Browser/start-tor-browser --detach --register-app'...
+Tor Browser has been registered as a desktop app for this user in ~/.local/share/applications/
+```
+
+However, this folder is from the perspective of sandbox so it won't run from the desktop environment.
 All sandboxed directories are usually located in `~/.local/share/bubblejail/instances/<instance_name>/home/` folder where `<instance_name>` is the name of the instance. (`tor_browser` in this example)
 
 Bubblejail provides a tool to modify the desktop entries of an application, however, it can't automatically modify the absolute paths used in Tor browser's desktop entry. This has to be manually edited.
